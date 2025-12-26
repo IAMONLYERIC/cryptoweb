@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 神秘加密器 | Mystery Encryptor</title>
+    <meta name="description" content="一款优雅的文本加解密工具，支持火星文、花朵符号等多种加密风格">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- 动态背景粒子 -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔐</span>
+                <h1>神秘加密器</h1>
+            </div>
+            <p class="tagline">将你的秘密变成神秘符号 ✨</p>
+        </header>
+
+        <!-- 主要操作区域 -->
+        <main class="main-card">
+            <!-- 模式切换 -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="encrypt" id="encryptModeBtn">
+                    <span class="mode-icon">🔒</span>
+                    <span>加密</span>
+                </button>
+                <button class="mode-btn" data-mode="decrypt" id="decryptModeBtn">
+                    <span class="mode-icon">🔓</span>
+                    <span>解密</span>
+                </button>
+                <div class="mode-slider" id="modeSlider"></div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-section">
+                <label for="inputText" class="input-label">
+                    <span id="inputLabel">输入要加密的文本</span>
+                    <span class="char-count" id="charCount">0 字符</span>
+                </label>
+                <textarea id="inputText" class="text-area" placeholder="在这里输入你的秘密信息..." rows="5"></textarea>
+            </div>
+
+            <!-- 设置区域 -->
+            <div class="settings-grid">
+                <!-- 加密算法 -->
+                <div class="setting-item">
+                    <label class="setting-label">🛡️ 加密算法</label>
+                    <div class="select-wrapper">
+                        <select id="algorithm" class="select-input">
+                            <option value="AES-128">AES-128 (标准)</option>
+                            <option value="AES-256">AES-256 (高强度)</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                </div>
+
+                <!-- 输出风格 -->
+                <div class="setting-item" id="styleSettingItem">
+                    <label class="setting-label">✨ 输出风格</label>
+                    <div class="select-wrapper">
+                        <select id="outputStyle" class="select-input">
+                            <option value="normal">📝 普通字符串</option>
+                            <option value="mars">👽 火星文</option>
+                            <option value="flower">🌸 花朵符号</option>
+                            <option value="emoji">😊 可爱表情</option>
+                            <option value="star">⭐ 星空符号</option>
+                            <option value="heart">💕 爱心符号</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                </div>
+
+                <!-- 密码 -->
+                <div class="setting-item setting-item-full">
+                    <label class="setting-label">🔑 加密密码</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" class="password-input" placeholder="留空则使用默认密码 123">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            👁️
+                        </button>
+                    </div>
+                    <span class="password-hint">不填写将使用默认密码: 123</span>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="action-section">
+                <button class="action-btn primary" id="processBtn">
+                    <span class="btn-icon" id="btnIcon">🔒</span>
+                    <span id="btnText">立即加密</span>
+                    <div class="btn-shine"></div>
+                </button>
+                <button class="action-btn secondary" id="clearBtn">
+                    <span class="btn-icon">🗑️</span>
+                    <span>清空</span>
+                </button>
+                <button class="action-btn secondary" id="swapBtn">
+                    <span class="btn-icon">🔄</span>
+                    <span>交换</span>
+                </button>
+            </div>
+
+            <!-- 输出区域 -->
+            <div class="output-section" id="outputSection">
+                <div class="output-header">
+                    <label class="output-label">
+                        <span id="outputLabel">🎉 加密结果</span>
+                    </label>
+                    <button class="copy-btn" id="copyBtn">
+                        <span class="copy-icon">📋</span>
+                        <span class="copy-text">复制</span>
+                    </button>
+                </div>
+                <div class="output-area" id="outputText">
+                    <span class="placeholder-text">点击上方按钮开始加密...</span>
+                </div>
+                <!-- 复制成功提示 -->
+                <div class="copy-toast" id="copyToast">
+                    <span>✅ 已复制到剪贴板!</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- 功能特性展示 -->
+        <section class="features">
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>军事级加密</h3>
+                <p>采用 AES 加密算法</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">👽</span>
+                <h3>多种风格</h3>
+                <p>火星文、花朵、表情等</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>全平台</h3>
+                <p>手机电脑完美适配</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚀</span>
+                <h3>即时处理</h3>
+                <p>本地处理，隐私安全</p>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>💖 Made with love | 你的秘密，我来守护 🔐</p>
+        </footer>
+    </div>
+
+    <!-- CryptoJS 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <script src="crypto.js?v=5"></script>
+</body>
+
+</html>
